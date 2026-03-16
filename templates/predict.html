@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rock vs Mine Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/predict_style.css">
+  </head>
+  <body>
+    <main class="page-wrap">
+      <div class="underwater-bubbles" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+      </div>
+      <section class="predict-card container-fluid">
+        <div class="predict-grid">
+          <div>
+            <p class="eyebrow">Machine Learning Inference</p>
+            <h1>Rock vs Mine Prediction</h1>
+            <p class="subtext">Upload a CSV file containing sonar feature values to classify whether the object is a rock or a mine.</p>
+          </div>
+          <div class="predict-image-wrap">
+            <img src="/static/images/predict-illustration.svg" alt="Sonar scan display and marine technology setup" class="predict-image" loading="lazy">
+          </div>
+        </div>
+
+        <form method="POST" action="/predict" enctype="multipart/form-data" class="predict-form">
+          <label for="inputFile" class="form-label">Upload feature sample (`.csv`)</label>
+          <div class="upload-group">
+            <input type="file" class="custom-file-input visually-hidden" id="inputFile" name="input_file" accept=".csv" required>
+            <label for="inputFile" class="upload-dropzone">
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                  <path d="M12 3l4.2 4.3-1.4 1.4-1.8-1.9V15h-2V6.8L9.2 8.7 7.8 7.3 12 3zM5 17h14v3H5v-3z"></path>
+                </svg>
+              </span>
+              <span class="upload-copy">
+                <strong>Drop CSV here or click to browse</strong>
+                <small>Accepts standard 60-feature sonar input files</small>
+              </span>
+              <span class="upload-chip">Choose File</span>
+            </label>
+            <p class="file-name" id="fileName">No file selected</p>
+          </div>
+
+          <button type="submit" class="btn predict-btn mt-4">Run Prediction</button>
+        </form>
+
+        {% if error_message %}
+          <div class="alert alert-danger mt-4 mb-0" role="alert">
+            {{ error_message }}
+          </div>
+        {% endif %}
+
+        {% if predictions %}
+          <div class="alert alert-success mt-4 mb-0" role="alert">
+            <strong>Prediction complete.</strong> Processed {{ rows_processed }} row(s): {{ predictions | join(', ') }}
+          </div>
+        {% endif %}
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+      const inputFile = document.getElementById("inputFile");
+      const fileName = document.getElementById("fileName");
+      if (inputFile && fileName) {
+        inputFile.addEventListener("change", () => {
+          fileName.textContent = inputFile.files.length ? inputFile.files[0].name : "No file selected";
+        });
+      }
+    </script>
+  </body>
+</html>

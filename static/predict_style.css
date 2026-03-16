@@ -1,0 +1,301 @@
+:root {
+  --bg-deep: #081826;
+  --bg-mid: #0f2e45;
+  --card: rgba(255, 255, 255, 0.94);
+  --text-main: #112235;
+  --text-muted: #5d6d7f;
+  --accent: #0e9f9a;
+  --accent-dark: #0a7b78;
+  --border: #d2dbe4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-deep), var(--bg-mid));
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(130deg, rgba(4, 16, 28, 0.86), rgba(7, 34, 54, 0.67)),
+    url("/static/images/predict-bg.svg") center/cover no-repeat;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 16% 22%, rgba(78, 192, 214, 0.16), transparent 35%),
+    radial-gradient(circle at 83% 78%, rgba(45, 210, 201, 0.13), transparent 44%);
+  pointer-events: none;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.underwater-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -60px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(226, 253, 255, 0.95), rgba(163, 227, 246, 0.25));
+  border: 1px solid rgba(188, 237, 249, 0.42);
+  animation: bubbleRise 11s linear infinite, bubbleDrift 4.2s ease-in-out infinite;
+}
+
+.bubble.b1 { left: 12%; animation-delay: 0.4s; width: 12px; height: 12px; }
+.bubble.b2 { left: 31%; animation-delay: 2s; width: 17px; height: 17px; }
+.bubble.b3 { left: 54%; animation-delay: 1.2s; width: 10px; height: 10px; }
+.bubble.b4 { left: 74%; animation-delay: 3.2s; width: 15px; height: 15px; }
+.bubble.b5 { left: 90%; animation-delay: 4.4s; width: 11px; height: 11px; }
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.42; }
+  100% { transform: translateY(-108vh); opacity: 0; }
+}
+
+@keyframes bubbleDrift {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 12px; }
+}
+
+.predict-card {
+  width: min(100%, 760px);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.2rem;
+  box-shadow: 0 26px 48px rgba(1, 15, 27, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 1;
+}
+
+.predict-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.predict-image-wrap {
+  justify-self: end;
+}
+
+.predict-image {
+  width: min(100%, 260px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #bdd4e4;
+  box-shadow: 0 14px 26px rgba(8, 29, 43, 0.24);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #084f65;
+  background: rgba(14, 159, 154, 0.15);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.subtext {
+  margin: 0.9rem 0 1.8rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.predict-form .form-label {
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.upload-group {
+  background: #f5f9fc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.upload-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.95rem;
+  border-radius: 12px;
+  border: 1px dashed #8fb2c8;
+  background: linear-gradient(135deg, #ffffff, #eef6fb);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.upload-dropzone:hover {
+  border-color: #4d8db0;
+  box-shadow: 0 8px 18px rgba(15, 73, 108, 0.14);
+  transform: translateY(-1px);
+}
+
+.upload-icon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #083a58;
+}
+
+.upload-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: #d7f4ff;
+}
+
+.upload-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.upload-copy strong {
+  font-size: 0.97rem;
+  color: #10314a;
+}
+
+.upload-copy small {
+  color: #5f7182;
+}
+
+.upload-chip {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f3f5f;
+  background: #d9edf8;
+}
+
+.file-name {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: #4e6375;
+}
+
+.predict-btn {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), #17c1bb);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.predict-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(14, 159, 154, 0.35);
+  background: linear-gradient(135deg, #12b2ad, #22d4cd);
+}
+
+.predict-btn:active {
+  transform: translateY(0);
+}
+
+.predict-btn:focus-visible {
+  outline: 3px solid rgba(14, 159, 154, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .predict-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .predict-image-wrap {
+    justify-self: start;
+  }
+
+  .predict-image {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .upload-dropzone {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .upload-chip {
+    margin-left: 0;
+  }
+
+  .predict-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  .underwater-bubbles {
+    opacity: 0.75;
+  }
+
+  .subtext {
+    font-size: 0.95rem;
+  }
+}

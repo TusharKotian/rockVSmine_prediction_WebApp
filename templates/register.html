@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Rock vs Mine</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="auth-page">
+        <h1>Register</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        <form action="/register" method="post" class="auth-form">
+            <label>Username<br><input name="username" required></label>
+            <label>Password<br><input name="password" type="password" required></label>
+            <label>Confirm Password<br><input name="confirm_password" type="password" required></label>
+            <button type="submit">Create Account</button>
+        </form>
+        <p>Already have an account? <a href="/login">Login here</a>.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg width="1920" height="1200" viewBox="0 0 1920 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="220" y1="80" x2="1710" y2="1130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#051826"/>
+      <stop offset="0.52" stop-color="#0B2E46"/>
+      <stop offset="1" stop-color="#124765"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1560 840) rotate(90) scale(470 600)">
+      <stop stop-color="#23C6C0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#23C6C0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(360 250) rotate(90) scale(390 600)">
+      <stop stop-color="#4D8DFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4D8DFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" stroke="#8BC7E3" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1200" fill="url(#bg)"/>
+  <rect width="1920" height="1200" fill="url(#orb1)"/>
+  <rect width="1920" height="1200" fill="url(#orb2)"/>
+  <rect width="1920" height="1200" fill="url(#grid)"/>
+
+  <g opacity="0.2" fill="#B7F7FF">
+    <circle cx="1540" cy="390" r="4"/>
+    <circle cx="1420" cy="460" r="3"/>
+    <circle cx="1670" cy="520" r="2.8"/>
+    <circle cx="1280" cy="340" r="2.6"/>
+    <circle cx="320" cy="860" r="3.2"/>
+    <circle cx="560" cy="760" r="2.6"/>
+    <circle cx="420" cy="640" r="2.8"/>
+    <circle cx="920" cy="980" r="3"/>
+    <circle cx="1140" cy="910" r="2.5"/>
+  </g>
+
+  <g opacity="0.18" stroke="#97E8F1" stroke-width="1.4">
+    <path d="M-40 600C180 540 390 520 620 560C860 600 1090 700 1330 696C1570 690 1760 596 1960 540"/>
+    <path d="M-40 690C180 626 410 616 650 654C900 694 1120 782 1360 776C1600 768 1780 676 1960 618"/>
+  </g>
+</svg>
