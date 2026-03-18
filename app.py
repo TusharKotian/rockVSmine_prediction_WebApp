@@ -127,6 +127,7 @@ def predict():
     if not uploaded_file or uploaded_file.filename == "":
         return render_template(
             "predict.html",
+            username=session.get("username"),
             error_message="Please upload a CSV file.",
         )
 
@@ -140,12 +141,14 @@ def predict():
 
         return render_template(
             "predict.html",
+            username=session.get("username"),
             predictions=predictions,
             rows_processed=len(predictions),
         )
     except Exception as exc:
         return render_template(
             "predict.html",
+            username=session.get("username"),
             error_message=str(exc),
         )
 

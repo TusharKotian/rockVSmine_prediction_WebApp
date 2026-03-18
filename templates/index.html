@@ -11,16 +11,32 @@
 </head>
 <body>
     <nav class="site-nav">
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/predict">Predict</a></li>
-            {% if username %}
-            <li><a href="/logout">Logout ({{ username }})</a></li>
-            {% else %}
-            <li><a href="/login">Login</a></li>
-            <li><a href="/register">Register</a></li>
-            {% endif %}
-        </ul>
+        <div class="nav-shell container">
+            <a href="/" class="brand-mark">
+                <span class="brand-icon">
+                    <img src="/static/images/sonarscope-logo.svg" alt="SonarScope logo">
+                </span>
+                <span class="brand-copy">
+                    <strong>SonarScope</strong>
+                    <small>Rock vs Mine Intelligence</small>
+                </span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#workflow">Workflow</a></li>
+                <li><a href="/predict">Predict</a></li>
+            </ul>
+            <div class="nav-auth">
+                {% if username %}
+                <span class="nav-user">{{ username }}</span>
+                <a href="/logout" class="nav-cta">Logout</a>
+                {% else %}
+                <a href="/login">Login</a>
+                <a href="/register" class="nav-cta">Register</a>
+                {% endif %}
+            </div>
+        </div>
     </nav>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
@@ -40,16 +56,45 @@
             <span class="bubble b5"></span>
             <span class="bubble b6"></span>
         </div>
+
         <section class="hero">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow">SONAR CLASSIFICATION</p>
-                    <h1>Welcome to the Rock vs Mine Detection App</h1>
-                    <p class="lead">Upload sonar samples and get fast machine learning predictions to identify whether the object is a rock or a mine.</p>
-                    <a href="/predict" class="cta-btn">Go to Prediction Page</a>
+                    <p class="eyebrow">SONAR CLASSIFICATION PLATFORM</p>
+                    <h1>Professional rock vs mine prediction for sonar reflection data.</h1>
+                    <p class="lead">
+                        This application helps classify underwater objects by analyzing sonar signals across 60 engineered
+                        frequency-based features. Upload a CSV, run the machine learning pipeline, and review clean,
+                        immediate predictions for each sample.
+                    </p>
+                    <div class="hero-trust">
+                        <span>Validated CSV workflow</span>
+                        <span>StandardScaler preprocessing</span>
+                        <span>Fast batch-ready inference</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="/predict" class="cta-btn">Start Prediction</a>
+                        <a href="#about" class="secondary-btn">Explore Project</a>
+                    </div>
+                    <div class="hero-stats">
+                        <article class="stat-card">
+                            <strong>60</strong>
+                            <span>Sonar attributes per sample</span>
+                        </article>
+                        <article class="stat-card">
+                            <strong>SVC</strong>
+                            <span>Support Vector Classifier model</span>
+                        </article>
+                        <article class="stat-card">
+                            <strong>2</strong>
+                            <span>Target classes: Rock and Mine</span>
+                        </article>
+                    </div>
                 </div>
                 <div class="hero-image-wrap">
-                    <img src="/static/images/hero-illustration.svg" alt="Sonar operator console" class="hero-image" loading="lazy">
+                    <div class="hero-visual-card">
+                        <img src="/static/images/hero-illustration.svg" alt="Sonar operator console" class="hero-image" loading="lazy">
+                    </div>
                 </div>
             </div>
         </section>
@@ -57,26 +102,123 @@
         <section class="about" id="about">
             <div class="container about-grid">
                 <div class="about-copy">
-                    <p class="section-tag">About This Project</p>
-                    <h2>Built for reliable underwater object classification</h2>
+                    <p class="section-tag">About The Project</p>
+                    <h2>Why rock vs mine prediction matters</h2>
                     <p>
-                        This app uses a trained machine learning model on sonar feature data to classify targets into two categories: rock or mine.
-                        It provides a simple interface for testing feature samples and understanding model-based decisions quickly.
+                        Sonar-based object classification is a classic machine learning problem used to distinguish
+                        between ordinary rock formations and potentially dangerous metallic mine-like objects beneath water.
+                        The system learns patterns from reflected sonar energy and supports faster decision-making during
+                        marine inspection and defense-oriented analysis.
+                    </p>
+                    <p>
+                        In this app, each uploaded row represents one sonar reading with 60 numeric values. The pipeline
+                        validates the file, removes unsupported columns, standardizes the numeric distribution, and applies
+                        a trained Support Vector Classifier to return a clear label for every valid sample.
+                    </p>
+                    <p>
+                        The result is a practical demonstration of how data preprocessing, model training, and interface
+                        design come together to produce a dependable prediction workflow for real-world style datasets.
                     </p>
                 </div>
 
-                <div class="about-cards">
-                    <article class="about-card">
-                        <h3>Accurate Predictions</h3>
-                        <p>Model inference is optimized for dependable binary classification on structured sonar inputs.</p>
+                <div class="about-panel">
+                    <div class="about-insight">
+                        <div class="insight-header">
+                            <span class="insight-label">System Snapshot</span>
+                            <h3>Prediction pipeline at a glance</h3>
+                        </div>
+                        <div class="insight-metrics">
+                            <article>
+                                <strong>60</strong>
+                                <span>validated sonar inputs</span>
+                            </article>
+                            <article>
+                                <strong>2</strong>
+                                <span>prediction classes</span>
+                            </article>
+                            <article>
+                                <strong>1</strong>
+                                <span>trained SVC workflow</span>
+                            </article>
+                        </div>
+                        <div class="insight-track">
+                            <span>Input CSV</span>
+                            <span>Feature Cleanup</span>
+                            <span>Scaling</span>
+                            <span>Final Label</span>
+                        </div>
+                    </div>
+                    <article class="about-card highlight-card">
+                        <h3>Core Objective</h3>
+                        <p>Convert raw sonar feature data into clear classification outcomes that identify whether the detected object is more likely to be a rock or a mine.</p>
                     </article>
                     <article class="about-card">
-                        <h3>Simple Workflow</h3>
-                        <p>Upload a CSV feature sample and run inference in one step without configuration overhead.</p>
+                        <h3>Prediction Logic</h3>
+                        <p>CSV input -> numeric validation -> feature cleanup -> StandardScaler transformation -> SVC inference -> readable Rock or Mine output.</p>
                     </article>
                     <article class="about-card">
-                        <h3>Use Case Ready</h3>
-                        <p>Suitable for learning, demos, and quick evaluation of sonar-based detection pipelines.</p>
+                        <h3>Project Focus</h3>
+                        <p>Reliable preprocessing, simple deployment, clean reporting, and a polished interface suitable for demos, portfolio presentation, and academic submission.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="tools-section" id="workflow">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-tag">Workflow And Tools</p>
+                    <h2>Built with a complete machine learning and web stack</h2>
+                </div>
+                <div class="tools-grid">
+                    <article class="tool-card">
+                        <h3>Backend</h3>
+                        <p>Python and Flask power routing, file handling, session management, and model inference.</p>
+                    </article>
+                    <article class="tool-card">
+                        <h3>Machine Learning</h3>
+                        <p>scikit-learn provides the StandardScaler preprocessing pipeline and the Support Vector Classifier model.</p>
+                    </article>
+                    <article class="tool-card">
+                        <h3>Data Processing</h3>
+                        <p>pandas manages CSV ingestion, feature cleanup, numeric conversion, and batch row processing.</p>
+                    </article>
+                    <article class="tool-card">
+                        <h3>Frontend</h3>
+                        <p>HTML5, CSS3, Google Fonts, and responsive layout styling create the polished user experience.</p>
+                    </article>
+                </div>
+                <div class="tool-badges" aria-label="Tools used in the project">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>scikit-learn</span>
+                    <span>pandas</span>
+                    <span>Pickle</span>
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>Bootstrap</span>
+                    <span>JavaScript</span>
+                </div>
+                <div class="workflow-grid">
+                    <article class="workflow-card">
+                        <span>01</span>
+                        <h3>Prepare Input</h3>
+                        <p>Upload a CSV file containing sonar observations with the expected 60 feature values.</p>
+                    </article>
+                    <article class="workflow-card">
+                        <span>02</span>
+                        <h3>Validate Data</h3>
+                        <p>The app checks formatting, removes unsupported columns, and ensures only valid numeric rows are used.</p>
+                    </article>
+                    <article class="workflow-card">
+                        <span>03</span>
+                        <h3>Run Inference</h3>
+                        <p>Clean data is scaled with the saved transformer and passed to the trained SVC classification model.</p>
+                    </article>
+                    <article class="workflow-card">
+                        <span>04</span>
+                        <h3>Review Results</h3>
+                        <p>The interface reports row-wise predictions and a concise summary so outcomes can be understood quickly.</p>
                     </article>
                 </div>
             </div>

@@ -7,7 +7,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="/static/predict_style.css">
   </head>
   <body>
@@ -19,55 +18,199 @@
         <span class="bubble b4"></span>
         <span class="bubble b5"></span>
       </div>
-      <section class="predict-card container-fluid">
-        <div class="predict-grid">
-          <div>
-            <p class="eyebrow">Machine Learning Inference</p>
-            <h1>Rock vs Mine Prediction</h1>
-            <p class="subtext">Upload a CSV file containing sonar feature values to classify whether the object is a rock or a mine.</p>
-          </div>
-          <div class="predict-image-wrap">
-            <img src="/static/images/predict-illustration.svg" alt="Sonar scan display and marine technology setup" class="predict-image" loading="lazy">
-          </div>
-        </div>
 
-        <form method="POST" action="/predict" enctype="multipart/form-data" class="predict-form">
-          <label for="inputFile" class="form-label">Upload feature sample (`.csv`)</label>
-          <div class="upload-group">
-            <input type="file" class="custom-file-input visually-hidden" id="inputFile" name="input_file" accept=".csv" required>
-            <label for="inputFile" class="upload-dropzone">
-              <span class="upload-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" role="img">
-                  <path d="M12 3l4.2 4.3-1.4 1.4-1.8-1.9V15h-2V6.8L9.2 8.7 7.8 7.3 12 3zM5 17h14v3H5v-3z"></path>
-                </svg>
-              </span>
-              <span class="upload-copy">
-                <strong>Drop CSV here or click to browse</strong>
-                <small>Accepts standard 60-feature sonar input files</small>
-              </span>
-              <span class="upload-chip">Choose File</span>
-            </label>
-            <p class="file-name" id="fileName">No file selected</p>
+      <section class="predict-shell">
+        <header class="page-header">
+          <div class="page-header-copy">
+            <p class="eyebrow">Prediction Console</p>
+            <h1>Run sonar classification with a cleaner, professional workflow.</h1>
+            <p class="header-text">
+              Upload a sonar CSV, let the model validate and preprocess the data, and review organized rock vs mine
+              predictions in a single focused workspace.
+            </p>
+          </div>
+          <div class="page-header-meta">
+            <div class="user-chip">Signed in as {{ username }}</div>
+            <a href="/" class="ghost-link">Back to Home</a>
+          </div>
+        </header>
+
+        <section class="workspace-card">
+          <div class="workspace-intro">
+            <div class="intro-copy">
+              <p class="eyebrow alt">Model Overview</p>
+              <h2>Rock vs Mine Prediction</h2>
+              <p>
+                The saved machine learning pipeline expects 60 numeric sonar features for each sample. Files are cleaned,
+                transformed with a StandardScaler, and passed through the trained Support Vector Classifier to generate
+                final labels.
+              </p>
+              <div class="process-steps">
+                <span>Upload</span>
+                <span>Validate</span>
+                <span>Scale</span>
+                <span>Predict</span>
+              </div>
+            </div>
+            <div class="feature-strip">
+              <article class="feature-card primary">
+                <div class="feature-icon">01</div>
+                <div class="feature-copy">
+                  <small>Input Schema</small>
+                  <strong>60 Features</strong>
+                  <span>Complete sonar vector per sample.</span>
+                </div>
+              </article>
+              <article class="feature-card accent">
+                <div class="feature-icon">02</div>
+                <div class="feature-copy">
+                  <small>Model Engine</small>
+                  <strong>SVC Classifier</strong>
+                  <span>Scaled features are classified for final inference.</span>
+                </div>
+              </article>
+              <article class="feature-card subtle">
+                <div class="feature-icon">03</div>
+                <div class="feature-copy">
+                  <small>Upload Mode</small>
+                  <strong>CSV Batch Ready</strong>
+                  <span>Single-row and multi-row uploads supported.</span>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <button type="submit" class="btn predict-btn mt-4">Run Prediction</button>
-        </form>
+          <div class="workspace-grid">
+            <section class="upload-panel">
+              <div class="panel-heading">
+                <h3>Upload Sonar Data</h3>
+                <p>Choose a valid CSV file and submit it to generate row-wise predictions.</p>
+              </div>
 
-        {% if error_message %}
-          <div class="alert alert-danger mt-4 mb-0" role="alert">
-            {{ error_message }}
+              <form method="POST" action="/predict" enctype="multipart/form-data" class="predict-form">
+                <label for="inputFile" class="form-label">CSV input file</label>
+                <div class="upload-group">
+                  <input type="file" class="custom-file-input visually-hidden" id="inputFile" name="input_file" accept=".csv" required>
+                  <label for="inputFile" class="upload-dropzone">
+                    <span class="upload-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" role="img">
+                        <path d="M12 3l4.2 4.3-1.4 1.4-1.8-1.9V15h-2V6.8L9.2 8.7 7.8 7.3 12 3zM5 17h14v3H5v-3z"></path>
+                      </svg>
+                    </span>
+                    <span class="upload-copy">
+                      <strong>Select or drop your CSV file</strong>
+                      <small>Designed for 60-feature sonar observations</small>
+                    </span>
+                    <span class="upload-badge">.CSV</span>
+                  </label>
+                </div>
+                <p class="file-name" id="fileName">No file selected</p>
+                <div class="upload-support">
+                  <article>
+                    <strong>Fast intake</strong>
+                    <span>Drop your file once and run the full pipeline immediately.</span>
+                  </article>
+                  <article>
+                    <strong>Format safety</strong>
+                    <span>Only valid numeric sonar rows are processed for inference.</span>
+                  </article>
+                </div>
+                <button type="submit" class="predict-btn">Run Prediction</button>
+              </form>
+
+              {% if error_message %}
+                <div class="status-card status-error" role="alert">
+                  <strong>Upload issue</strong>
+                  <p>{{ error_message }}</p>
+                </div>
+              {% endif %}
+            </section>
+
+            <aside class="guidance-panel">
+              <div class="panel-heading">
+                <h3>Upload Guidance</h3>
+                <p>Use this checklist to avoid formatting issues and speed up testing.</p>
+              </div>
+
+              <div class="guidance-list">
+                <article class="guide-card">
+                  <span class="guide-step">01</span>
+                  <h4>Expected Format</h4>
+                  <p>One row should represent one sonar sample with 60 numeric columns.</p>
+                </article>
+                <article class="guide-card">
+                  <span class="guide-step">02</span>
+                  <h4>Automatic Cleanup</h4>
+                  <p>The app can drop common metadata columns like <code>sample_id</code> and <code>target</code>.</p>
+                </article>
+                <article class="guide-card">
+                  <span class="guide-step">03</span>
+                  <h4>Testing Files</h4>
+                  <p>Use the provided examples in <code>sample_inputs</code> for quick validation.</p>
+                </article>
+              </div>
+
+              <div class="guidance-note">
+                <strong>Professional Tip</strong>
+                <p>For the cleanest output, keep all feature rows numeric and remove extra descriptive text columns before upload.</p>
+              </div>
+            </aside>
           </div>
-        {% endif %}
+        </section>
 
         {% if predictions %}
-          <div class="alert alert-success mt-4 mb-0" role="alert">
-            <strong>Prediction complete.</strong> Processed {{ rows_processed }} row(s): {{ predictions | join(', ') }}
-          </div>
+          <section class="results-card">
+            <div class="results-header">
+              <div>
+                <p class="eyebrow alt">Prediction Results</p>
+                <h3>Classification completed</h3>
+                <p>{{ rows_processed }} row(s) were processed successfully from the uploaded file.</p>
+              </div>
+              <div class="result-metrics">
+                <article>
+                  <strong>{{ predictions | select("equalto", "Rock") | list | length }}</strong>
+                  <span>Rock</span>
+                </article>
+                <article>
+                  <strong>{{ predictions | select("equalto", "Mine") | list | length }}</strong>
+                  <span>Mine</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>Row</th>
+                    <th>Prediction</th>
+                    <th>Classification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for prediction in predictions %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ prediction }}</td>
+                    <td>
+                      <span class="prediction-pill {% if prediction == 'Mine' %}mine{% else %}rock{% endif %}">
+                        {{ prediction }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <p class="result-note">
+              Predictions reflect learned sonar patterns from the trained dataset and should be treated as model output for analysis and demonstration purposes.
+            </p>
+          </section>
         {% endif %}
       </section>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script>
       const inputFile = document.getElementById("inputFile");
       const fileName = document.getElementById("fileName");
